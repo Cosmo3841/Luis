@@ -1,0 +1,175 @@
+index.html
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUIS: BOSS BATTLE ☢️</title>
+  <meta name="description" content="Full Nuclear Joke Mode with a ridiculous Boss Battle. No translations. Just chaos." />
+  <style>
+    :root{--verde:#006847;--blanco:#fff;--rojo:#ce1126;--gold:#f2c94c;--shadow:rgba(0,0,0,.25)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Impact,'Trebuchet MS',system-ui,sans-serif;background:linear-gradient(90deg,var(--verde),var(--blanco),var(--rojo));color:#111;overflow-x:hidden}
+    header{padding:3.5rem 1rem 2rem;text-align:center;background:#fff;box-shadow:0 10px 30px var(--shadow)}
+    header h1{font-size:clamp(3rem,7vw,5rem);margin:0;letter-spacing:3px}
+    header p{font-size:1.2rem;margin:.5rem 0}
+    .badge{display:inline-block;background:var(--rojo);color:#fff;padding:.4rem .9rem;border-radius:999px;font-weight:900}
+    .marquee{background:#000;color:#0f0;padding:.6rem 0;white-space:nowrap;overflow:hidden}
+    .marquee span{display:inline-block;padding-left:100%;animation:scroll 10s linear infinite;font-weight:900}
+    @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+    main{max-width:1300px;margin:2rem auto;padding:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+    .card{background:#fff;border-radius:18px;padding:1.2rem;box-shadow:0 15px 40px var(--shadow);position:relative;overflow:hidden}
+    .card h2{margin:.2rem 0;color:var(--verde)}
+    button{border:none;background:var(--rojo);color:#fff;padding:.7rem 1.1rem;border-radius:999px;cursor:pointer;font-size:1rem;box-shadow:0 6px 15px var(--shadow)}
+    button:hover{transform:scale(1.05)}
+    .counter{font-size:2.2rem;font-weight:900;color:var(--rojo);text-align:center}
+    .meter{height:14px;background:#ddd;border-radius:10px;overflow:hidden;margin:.4rem 0}
+    .meter span{display:block;height:100%;background:linear-gradient(90deg,#0f0,#ff0,#f00);width:1%}
+    .taco{font-size:3rem;text-align:center;animation:spin 5s linear infinite}
+    @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    footer{text-align:center;padding:2rem;background:#111;color:#eee}
+    .confetti{position:fixed;top:-10px;width:10px;height:10px;animation:fall linear forwards;z-index:9999}
+    @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+    .siren{position:fixed;inset:0;background:repeating-linear-gradient(45deg,red 0 20px,blue 20px 40px);mix-blend-mode:overlay;opacity:.15;pointer-events:none;display:none}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#0f0;padding:.6rem 1rem;border-radius:10px;font-weight:900;display:none}
+    /* Boss Battle */
+    .arena{border:3px dashed #000;border-radius:16px;padding:1rem}
+    .boss{font-size:1.4rem;font-weight:900;text-align:center}
+    .hp{display:flex;gap:.5rem;align-items:center}
+    .hp .label{min-width:70px;font-weight:900}
+    .log{background:#111;color:#0f0;border-radius:10px;padding:.6rem;height:120px;overflow:auto;font-family:monospace}
+    .actions{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.6rem}
+    .disabled{opacity:.5;pointer-events:none}
+  </style>
+</head>
+<body>
+
+<div class="marquee"><span>☢️ FULL NUCLEAR MODE ☢️ • Unemployment Simulator • Boss Battle Unlocked • HR Is Final Boss • ☢️</span></div>
+
+<header>
+  <h1>LUIS HAS NO JOB</h1>
+  <p>Hardworking. Talented. Chronically Unemployed.</p>
+  <span class="badge">BOSS BATTLE UPDATE ☢️</span>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Days Without Employment</h2>
+    <div class="counter" id="days">0 days</div>
+    <button onclick="addDay()">Add One More Day</button>
+  </div>
+
+  <div class="card">
+    <h2>Excuse Generator</h2>
+    <p id="excuse">"I'm waiting to hear back"</p>
+    <button onclick="newExcuse()">Generate Excuse</button>
+  </div>
+
+  <div class="card">
+    <h2>Chance of Employment Today</h2>
+    <p id="prob" class="counter">0%</p>
+    <div class="meter"><span id="meter"></span></div>
+    <button onclick="calcProb()">Check Fate</button>
+  </div>
+
+  <div class="card">
+    <h2>Productivity While Unemployed</h2>
+    <div class="taco">🌮</div>
+    <button onclick="fiesta()">Start Fiesta</button>
+  </div>
+
+  <div class="card arena">
+    <h2>FINAL INTERVIEW: BOSS BATTLE</h2>
+    <div class="boss">HR MANAGER — LEVEL 99</div>
+
+    <div class="hp">
+      <div class="label">Luis HP</div>
+      <div class="meter" style="flex:1"><span id="luisHP"></span></div>
+      <div id="luisHPText">100</div>
+    </div>
+
+    <div class="hp">
+      <div class="label">HR HP</div>
+      <div class="meter" style="flex:1"><span id="hrHP"></span></div>
+      <div id="hrHPText">1000</div>
+    </div>
+
+    <div class="actions">
+      <button onclick="attack('resume')">Submit Resume</button>
+      <button onclick="attack('followup')">Send Follow‑Up</button>
+      <button onclick="attack('network')">Network</button>
+      <button onclick="attack('confidence')">Fake Confidence</button>
+    </div>
+
+    <div class="log" id="log"></div>
+  </div>
+</main>
+
+<!-- FAKE SHOE AD POPUP -->
+<div id="adOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:18px;max-width:420px;width:90%;padding:1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.4);text-align:center;position:relative">
+    <h2 style="margin-top:0;color:#111">🔥 LIMITED OFFER 🔥</h2>
+    <p style="font-size:1.1rem;font-weight:900">Jordan 5s — Size 5 ONLY</p>
+    <p style="margin:.5rem 0 1rem">Small enough shoes for Luis.</p>
+    <div style="font-size:3rem">👟👟</div>
+    <p style="font-size:.9rem;opacity:.8">Perfect for job interviews, walking to the fridge, or doing absolutely nothing.</p>
+    <button onclick="closeAd()" style="margin-top:1rem">Ignore Ad</button>
+    <div style="position:absolute;top:10px;right:14px;font-weight:900;cursor:pointer" onclick="closeAd()">✕</div>
+  </div>
+</div>
+
+<footer>
+  Zero HR approval. All jokes. Boss battle is unwinnable by design.
+</footer>
+
+<div class="siren" id="siren"></div>
+<div class="toast" id="toast">NO JOB OFFER</div>
+
+<script>
+  let days=0;
+  const excuses=[
+    '"The role is on hold"',
+    '"Big things coming soon"',
+    '"I\'m being selective"',
+    '"They loved my profile"'
+  ];
+
+  function addDay(){days++;document.getElementById('days').textContent=days+' days';toast('DAY ADDED');}
+  function newExcuse(){pick('excuse',excuses)}
+  function calcProb(){const p=Math.floor(Math.random()*6);document.getElementById('prob').textContent=p+'%';document.getElementById('meter').style.width=p+'%';if(p===0) alarm();}
+  function fiesta(){for(let i=0;i<60;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ce1126','#006847','#f2c94c'][Math.floor(Math.random()*3)];c.style.animationDuration=2+Math.random()*3+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000);}toast('FIESTA')}
+
+  // Boss Battle Logic (Unwinnable)
+  let luis=100, hr=1000;
+  const logEl=document.getElementById('log');
+  const lhp=document.getElementById('luisHP');
+  const hhp=document.getElementById('hrHP');
+  const ltxt=document.getElementById('luisHPText');
+  const htxt=document.getElementById('hrHPText');
+  updateHP();
+
+  function attack(type){
+    const dmg=Math.floor(Math.random()*8)+2;
+    hr-=dmg;
+    addLog(`Luis uses ${type}. HR loses ${dmg} HP.`);
+    if(hr<900){addLog('HR is unfazed. "We went with another candidate."');}
+    const retaliation=Math.floor(Math.random()*20)+15;
+    luis-=retaliation;
+    addLog(`HR counters with "Great Culture Fit". Luis loses ${retaliation} HP.`);
+    if(luis<=0){luis=0;addLog('Luis has been defeated. Please apply again next year.');alarm();}
+    updateHP();
+  }
+
+  function updateHP(){lhp.style.width=luis+'%';hhp.style.width=(hr/10)+'%';ltxt.textContent=luis;htxt.textContent=hr}
+  function addLog(t){logEl.innerHTML+=t+'<br>';logEl.scrollTop=logEl.scrollHeight}
+
+  function pick(id,arr){document.getElementById(id).textContent=arr[Math.floor(Math.random()*arr.length)]}
+  function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',1200)}
+  function alarm(){const s=document.getElementById('siren');s.style.display='block';setTimeout(()=>s.style.display='none',1200)}
+
+  // Fake Shoe Ad Logic
+  function closeAd(){document.getElementById('adOverlay').style.display='none'}
+  setTimeout(()=>{const ad=document.getElementById('adOverlay');if(ad){ad.style.display='flex'}},10000)
+</script>
+
+</body>
+</html>
